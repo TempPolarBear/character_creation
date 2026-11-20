@@ -4,7 +4,7 @@ const buffs = [
     "+15 Magic",
     "+20 Health",
     "+5 Speed",
-    "Critical Chance +10%"
-];
+    "Critical Chance +10%",
+] as const;
 
 export default buffs;

@@ -1,11 +1,12 @@
+import type { Rarity } from "../types/domain";
+
 const rarities = [
     "Common",
     "Uncommon",
     "Rare",
     "Epic",
     "Legendary",
-    "Mythical"
-];
+    "Mythical",
+] as const satisfies readonly Rarity[];
 
 export default rarities;
-

@@ -1,9 +1,43 @@
-import rarities from "../data/rarities.js";
-import buffs from "../data/buffs.js";
-import enchantments from "../data/enchantments.js";
+import buffs from "../data/buffs";
+import enchantments from "../data/enchantments";
+import rarities from "../data/rarities";
+import type {
+    CharacterClass,
+    Enchantment,
+    Rarity,
+} from "../types/domain";
 
-function generateCharacterStats(characterClass) {
-    let attack, defense, magic;
+type CharacterStats = {
+    attack: number;
+    defense: number;
+    magic: number;
+    gold: number;
+};
+
+type WeaponStats = {
+    damage: number;
+    durability: number;
+    rarity: Rarity;
+    enchantment: Enchantment;
+};
+
+type ArmorStats = {
+    defense: number;
+    durability: number;
+    rarity: Rarity;
+    enchantment: Enchantment;
+};
+
+type PetStats = {
+    attack: number;
+    rarity: Rarity;
+    buff: string;
+};
+
+function generateCharacterStats(characterClass: CharacterClass): CharacterStats {
+    let attack: number;
+    let defense: number;
+    let magic: number;
 
     switch (characterClass) {
         case "Warrior":
@@ -40,7 +74,7 @@ function generateCharacterStats(characterClass) {
     return { attack, defense, magic, gold: 100 };
 }
 
-function generateWeaponStats() {
+function generateWeaponStats(): WeaponStats {
     const damage = Math.floor(Math.random() * 21) + 15;
     const durability = Math.floor(Math.random() * 31) + 70;
     const rarity = rarities[Math.floor(Math.random() * rarities.length)];
@@ -55,7 +89,7 @@ function generateWeaponStats() {
     };
 }
 
-function generateArmorStats() {
+function generateArmorStats(): ArmorStats {
     const defense = Math.floor(Math.random() * 21) + 10;
     const durability = Math.floor(Math.random() * 31) + 70;
     const rarity = rarities[Math.floor(Math.random() * rarities.length)];
@@ -70,7 +104,7 @@ function generateArmorStats() {
     };
 }
 
-function generatePetStats() {
+function generatePetStats(): PetStats {
     const attack = Math.floor(Math.random() * 16) + 5;
     const rarity = rarities[Math.floor(Math.random() * rarities.length)];
     const buff = buffs[Math.floor(Math.random() * buffs.length)];
