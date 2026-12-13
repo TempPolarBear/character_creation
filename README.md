@@ -245,11 +245,9 @@ AI-assisted development tools, including Codex, are used as supporting tools dur
 
 ## Project Status
 
-Character Creator is an ongoing personal project.
+Character Creator is a standalone project focused on creating and managing fantasy RPG characters.
 
-The current implementation focuses on the character creation workflow, character data, equipment selection, pets, character details, validation, and browser persistence.
-
-The application is being improved gradually as I continue learning React and TypeScript.
+The core functionality is complete. The project is maintained as a finished portfolio project and is no longer part of the ongoing Elation game development.
 
 ---
 
