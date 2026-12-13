@@ -1,171 +1,266 @@
-# Elation — Fantasy RPG Project
+# Character Creator
 
-> **An assignment became a project.**
+> A fantasy RPG character creation web application built with React, TypeScript, and Vite.
 
-Elation is a personal fantasy RPG project that began as a JavaScript Character Creator assignment. The original exercise gave me a starting point, but the idea was interesting enough to continue developing independently.
+## About the Project
 
-The project is growing together with my skills: from a small creator interface into a foundation for a larger fantasy RPG experience.
+Character Creator is a personal frontend project originally developed as a JavaScript learning assignment.
 
----
+What started as a small character creation exercise gradually evolved into an independent project focused on building a structured character creation experience and applying modern frontend technologies.
 
-## 🌱 Elation Beta — The Beginning
+The application allows users to create fantasy RPG characters by customizing their character information, choosing equipment, selecting a pet, and saving completed characters in the browser.
 
-Elation Beta was the very first version of the project. It started as a Character Creator created while I was learning JavaScript.
-
-In that first version, I practised:
-
-- JavaScript
-- DOM manipulation
-- event listeners
-- classes and object-oriented programming
-- `localStorage`
-- interface development
-
-That first learning version became the starting point for everything that followed.
-
-![Elation Beta](docs/img/elation-beta.png)
-
-**The original Elation Beta — where the project began.**
+The project is developed incrementally as part of my frontend development learning journey.
 
 ---
 
-## ⚔️ Elation v0.1
+## Features
 
-Elation v0.1 is the first version that continued as an independent personal project rather than only as a course assignment.
+### Character Creation
 
-It includes the Character Creator and a Character Details modal as two views of the same version:
+Create a character through a multi-step creation process.
 
-![Elation v0.1 — Character Creator](docs/img/elation-v0.1.png)
+The current creation flow includes:
 
-**Elation v0.1 — Character Creator**
+1. Character — enter character information.
+2. Weapon — select a weapon.
+3. Armor — select armor.
+4. Pet — choose a companion.
 
-![Elation v0.1 — Character Details](docs/img/elation-v0.1-details.png)
+### Character Management
 
-**Elation v0.1 — Character Details**
+- Create new characters.
+- View a list of created characters.
+- Open detailed character information.
+- Delete characters from the collection.
+- Save characters in browser storage.
+
+### Character Data
+
+The application uses separate domain classes and TypeScript types to organize character data.
+
+Current domain models include:
+
+- Character
+- Weapon
+- Armor
+- Pet
+
+### Validation
+
+- Validate character creation steps.
+- Display validation messages.
+- Prevent character creation when required information is missing.
+- Handle character saving errors.
+
+### Browser Storage
+
+Created characters are stored using `localStorage`, allowing the application to preserve character data between browser sessions.
 
 ---
 
-### From Assignment to Personal Project
+## Tech Stack
 
-Elation started as a JavaScript course assignment, but the Character Creator idea was interesting enough for me to keep developing it independently. Over time, the project became a place to apply new knowledge, experiment, improve the existing architecture, and learn modern frontend technologies.
+### Core Technologies
 
-The original Character Creator is still the foundation, but Elation is no longer just a homework task. It is a personal project that develops alongside my skills.
-
----
-
-## 🏗️ Current Status
-
-The original Vanilla JavaScript Character Creator has been gradually migrated to TypeScript and React. React is now the main UI architecture of the project, and [`src/main.tsx`](src/main.tsx) is the application entry point.
-
-The current project uses:
-
+- React 19
+- TypeScript
 - Vite
-- React
-- TypeScript
-- Bootstrap and CSS
-- `localStorage`
 
-The current foundation focuses on the Character Creator experience, character data, equipment, pets, details views, and saving characters in the browser.
+### UI
 
-### Current functionality
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
 
-- Character creation flow
-- Character, weapon, armour, and pet data
-- Character list and details modal
-- Validation feedback
-- Browser persistence through `localStorage`
+### Development Tools
 
-These are the current project capabilities. Future ideas are listed separately below.
+- Node.js
+- npm
+- Git
+- GitHub
 
 ---
 
-## 📚 Learning & Development
-
-Elation develops in parallel with my learning. I am currently continuing to study:
-
-- TypeScript
-- React
-- React Query
-- routing
-- Next.js
-- other modern frontend technologies
-
-Learning Next.js does not mean that Elation is currently being moved from Vite to Next.js. The project's current stack remains **Vite + React + TypeScript**. Next.js is part of my learning process and may become a future direction if the project eventually needs that kind of architecture.
-
----
-
-## 🧭 Development Philosophy
-
-Elation is developed gradually. I do not want to implement everything at once.
-
-My approach is simple: learn a technology, understand the concept, apply it to the project, and then move forward. The project grows together with my skills instead of trying to jump straight to a finished RPG.
-
-Codex is used as a development tool, while the goal remains to understand the architecture, code, and technical decisions behind the project step by step.
-
----
-
-## 🚀 Future Direction
-
-The following are future ideas, not promises of current functionality:
-
-- expanded character creation
-- races and appearance customisation
-- deeper equipment systems
-- stats, buffs, and debuffs
-- RPG mechanics
-- world and story systems
-- future backend systems
-- possible Node.js development
-- continued technical and creative development
-
-The project will evolve according to what I learn and what the project actually needs.
-
----
-
-## 🎮 Long-term Vision
-
-The long-term vision is to transform the original Character Creator into a larger fantasy RPG experience.
-
-The direction is intentionally gradual:
-
-**small Character Creator → strong foundation → larger fantasy RPG project**
-
-There are no fixed promises about implementation or timing. The important part is continuing to build, learn, and improve the project one step at a time.
-
----
-
-## 🛠️ Tech Stack
-
-- TypeScript
-- React
-- Vite
-- Bootstrap
-- CSS
-- `localStorage`
-- Git / GitHub
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-src/
-├── App.tsx
-├── main.tsx
-├── components/
-├── style.css
-└── ts/
-    ├── classes/
-    ├── data/
-    ├── types/
-    └── utils/
-
-docs/
-└── img/
-
-index.html
-package.json
-AGENTS.md
-README.md
-README_UA.md
+character_creation/
+│
+├── docs/
+│   └── img/
+│
+├── src/
+│   ├── components/
+│   │   ├── creator/
+│   │   │   ├── CharacterStep.tsx
+│   │   │   ├── WeaponStep.tsx
+│   │   │   ├── ArmorStep.tsx
+│   │   │   └── PetStep.tsx
+│   │   │
+│   │   ├── CharacterCard.tsx
+│   │   ├── CharacterList.tsx
+│   │   ├── CharacterDetailsModal.tsx
+│   │   └── ValidationModal.tsx
+│   │
+│   ├── ts/
+│   │   ├── classes/
+│   │   │   ├── character.ts
+│   │   │   ├── weapon.ts
+│   │   │   ├── armor.ts
+│   │   │   └── pet.ts
+│   │   │
+│   │   ├── data/
+│   │   │   ├── buffs.ts
+│   │   │   ├── enchantments.ts
+│   │   │   └── rarities.ts
+│   │   │
+│   │   ├── types/
+│   │   │   └── domain.ts
+│   │   │
+│   │   └── utils/
+│   │       ├── avatar.ts
+│   │       ├── createCharacter.ts
+│   │       ├── generators.ts
+│   │       └── storage.ts
+│   │
+│   ├── App.tsx
+│   ├── main.tsx
+│   ├── style.css
+│   └── vite-env.d.ts
+│
+├── index.html
+├── package.json
+├── tsconfig.json
+├── AGENTS.md
+├── README.md
+└── README_UA.md
 ```
+
+---
+
+## Getting Started
+
+### Requirements
+
+Make sure you have installed:
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/TempPolarBear/character_creation.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd character_creation
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Development Server
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+Vite will provide a local URL where you can open the application in your browser.
+
+### Production Build
+
+Build the application:
+
+```bash
+npm run build
+```
+
+### Type Checking
+
+Run TypeScript checks:
+
+```bash
+npm run typecheck
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+## Architecture
+
+The application uses React as its UI layer and TypeScript for domain models, data structures, and application logic.
+
+The main architectural responsibilities are separated into several areas:
+
+- **Components** — React UI components and character creation steps.
+- **Classes** — domain models representing characters and their equipment.
+- **Data** — predefined game-related data.
+- **Types** — shared TypeScript domain types.
+- **Utils** — character creation, generation, avatar, and storage utilities.
+
+The application entry point is `src/main.tsx`, which renders the React application through `App.tsx`.
+
+Character persistence is handled separately through storage utilities.
+
+---
+
+## Development Approach
+
+This project is developed incrementally.
+
+My approach is to understand new technologies, apply them to an existing application, and improve the project without unnecessarily rewriting working functionality.
+
+The original project started with Vanilla JavaScript and gradually evolved toward a React and TypeScript architecture.
+
+The focus is on:
+
+- Improving React and TypeScript skills.
+- Understanding component architecture.
+- Organizing application logic.
+- Working with domain models and data structures.
+- Improving code quality and maintainability.
+- Learning modern frontend development practices.
+
+AI-assisted development tools, including Codex, are used as supporting tools during development. Understanding the code and technical decisions remains an important part of the process.
+
+---
+
+## Project Status
+
+Character Creator is an ongoing personal project.
+
+The current implementation focuses on the character creation workflow, character data, equipment selection, pets, character details, validation, and browser persistence.
+
+The application is being improved gradually as I continue learning React and TypeScript.
+
+---
+
+## Live Demo
+
+[Character Creator — Live Application](https://character-creator-app.netlify.app)
+
+---
+
+## Author
+
+Developed by [TempPolarBear](https://github.com/TempPolarBear).
+
+This project is part of my journey toward becoming a Full Stack Developer.
